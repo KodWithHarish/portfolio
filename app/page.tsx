@@ -1,7 +1,7 @@
-import IntroPage from "../app/pages/IntroPage";
+import DashBoard from "./components/dashboard/DashBoard";
 
 export default function Home() {
   return (
-    <IntroPage></IntroPage>
+    <DashBoard></DashBoard>
   );
 }
