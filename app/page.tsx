@@ -1,7 +1,13 @@
-import DashBoard from "./components/dashboard/DashBoard";
+// import { cookies } from "next/headers";
+// import { redirect } from "next/navigation";
+// import { AUTH_COOKIE_NAME } from "@/lib/auth-cookie";
+import { verifyJwtToken } from "@/lib/auth";
+import BirthdayPage from "./my/fav/apple/page";
 
-export default function Home() {
-  return (
-    <DashBoard></DashBoard>
-  );
+export default async function Home() {
+  // const token = (await cookies()).get(AUTH_COOKIE_NAME)?.value;
+  // if (token && verifyJwtToken(token)) {
+  //   redirect("/dashboard");
+  // }
+  <BirthdayPage />;
 }

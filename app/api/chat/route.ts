@@ -1,5 +1,14 @@
+import { cookies } from "next/headers";
+import { AUTH_COOKIE_NAME } from "@/lib/auth-cookie";
+import { verifyJwtToken } from "@/lib/auth";
+
 export async function POST(req: Request) {
   try {
+    const token = (await cookies()).get(AUTH_COOKIE_NAME)?.value;
+    if (!token || !verifyJwtToken(token)) {
+      return Response.json({ reply: "Unauthorized. Please login first." }, { status: 401 });
+    }
+
     const { message } = await req.json();
 
     const openRouterKey = process.env.OPENROUTER_API_KEY;
